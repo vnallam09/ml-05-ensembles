@@ -83,7 +83,7 @@ open a machine terminal in your `Repos` folder:
 
 ```shell
 # Replace username with YOUR GitHub username.
-git clone https://github.com/username/ml-05-ensembles
+git clone https://github.com/vnallam09/ml-05-ensembles
 
 cd ml-05-ensembles
 code .
