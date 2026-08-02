@@ -72,6 +72,44 @@ dataset, the model's predictions barely miss the actual scores.
 
 ![Predicted vs actual score, all points near the diagonal](./docs/images/pred_vs_actual_teja.png)
 
+## My Custom Project (Phase 5)
+
+I built a custom ensembles project that predicts a restaurant **tip amount**
+from the bill and party details, comparing a single decision tree against two
+ensembles, the same comparison pattern taught in the example notebook.
+
+- **Data:** `data/raw/tips_teja.csv` - 244 restaurant bills (Seaborn's
+  built-in `tips` dataset, saved from `seaborn.load_dataset("tips")`)
+- **Target:** `tip` (dollar amount, continuous)
+- **Features:** total_bill, party size, sex, smoker, day, time (one-hot encoded)
+- **Models compared:** `DecisionTreeRegressor` (baseline) vs
+  `RandomForestRegressor` vs `GradientBoostingRegressor`
+
+Run it:
+
+```shell
+uv run python -m mlstudio.app_tips_teja
+```
+
+**Result:** on this dataset the single decision tree actually **won** -
+neither ensemble beat it. Adding trees added noise here, not signal.
+
+| Model                     | MAE       | RMSE      | R-squared |
+| -------------------------- | --------- | --------- | --------- |
+| **Single Decision Tree**   | **0.697** | **0.883** | **0.376** |
+| Random Forest               | 0.750     | 0.947     | 0.283     |
+| Gradient Boosting            | 0.711     | 0.889     | 0.368     |
+
+Tuning the random forest's `n_estimators` (10 vs 500 trees) moved test
+R-squared from 0.213 to 0.295 - more trees helped the forest, but even the
+500-tree forest still fell short of the 3-rule decision tree.
+
+![Single model vs ensembles, single tree wins on test R-squared](./docs/images/tips_model_comparison_teja.png)
+
+![Random forest feature importances, total_bill dominates](./docs/images/tips_importance_teja.png)
+
+Full write-up: [docs/index.md](docs/index.md#phase-5-custom-project).
+
 ## Instructions (pro-analytics-02)
 
 Follow the

@@ -465,3 +465,204 @@ dtype: int64
 2026-08-01 21:31:02 | INFO | ML | Training LinearRegression model
 2026-08-01 21:31:02 | INFO | ML | Mean absolute error: 0.48
 2026-08-01 21:31:02 | INFO | ML | R-squared: 1.00
+2026-08-01 22:15:50 | INFO | ML | === RUN START ===
+2026-08-01 22:15:50 | INFO | ML | project=ML
+2026-08-01 22:15:50 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:15:50 | INFO | ML | python=3.14.0
+2026-08-01 22:15:50 | INFO | ML | os=Windows 11
+2026-08-01 22:15:50 | INFO | ML | shell=powershell
+2026-08-01 22:15:50 | INFO | ML | cwd=.
+2026-08-01 22:15:50 | INFO | ML | github_actions=False
+2026-08-01 22:15:50 | INFO | ML | === RUN START ===
+2026-08-01 22:15:50 | INFO | ML | project=ML
+2026-08-01 22:15:50 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:15:50 | INFO | ML | python=3.14.0
+2026-08-01 22:15:50 | INFO | ML | os=Windows 11
+2026-08-01 22:15:50 | INFO | ML | shell=powershell
+2026-08-01 22:15:50 | INFO | ML | cwd=.
+2026-08-01 22:15:50 | INFO | ML | github_actions=False
+2026-08-01 22:15:50 | INFO | ML | ========================
+2026-08-01 22:15:50 | INFO | ML | START main()
+2026-08-01 22:15:50 | INFO | ML | ========================
+2026-08-01 22:15:50 | INFO | ML | Load dataset..............
+2026-08-01 22:15:50 | INFO | ML | Loading dataset: tips_teja
+2026-08-01 22:15:50 | INFO | ML | Loaded: 244 rows, 7 columns
+2026-08-01 22:15:50 | DEBUG | ML | 
+   total_bill   tip     sex smoker  day    time  size
+0       16.99  1.01  Female     No  Sun  Dinner     2
+1       10.34  1.66    Male     No  Sun  Dinner     3
+2       21.01  3.50    Male     No  Sun  Dinner     3
+3       23.68  3.31    Male     No  Sun  Dinner     2
+4       24.59  3.61  Female     No  Sun  Dinner     4
+2026-08-01 22:15:50 | INFO | ML | Encode features...........
+2026-08-01 22:15:50 | INFO | ML | Encoding categorical features
+2026-08-01 22:15:50 | INFO | ML | Model rows: 244
+2026-08-01 22:15:50 | INFO | ML | Encoded feature columns: ['total_bill', 'size', 'sex_Male', 'smoker_Yes', 'day_Sat', 'day_Sun', 'day_Thur', 'time_Lunch']
+2026-08-01 22:15:50 | INFO | ML | Fit single tree + ensembles
+2026-08-01 22:15:50 | INFO | ML | Splitting into train and test
+2026-08-01 22:15:50 | INFO | ML | Train rows: 195
+2026-08-01 22:15:50 | INFO | ML | Test rows: 49
+2026-08-01 22:15:50 | INFO | ML | Fitting single tree + two ensembles
+2026-08-01 22:15:50 | DEBUG | ML |   fitted: single_tree
+2026-08-01 22:15:50 | DEBUG | ML |   fitted: random_forest
+2026-08-01 22:15:50 | DEBUG | ML |   fitted: gradient_boosting
+2026-08-01 22:15:50 | INFO | ML | Compare on held-out data..
+2026-08-01 22:15:50 | INFO | ML | Comparing single tree vs. random forest vs. gradient boosting
+2026-08-01 22:15:50 | INFO | ML |   single_tree        MAE=0.697  RMSE=0.883  R-squared=0.376
+2026-08-01 22:15:50 | INFO | ML |   random_forest      MAE=0.750  RMSE=0.947  R-squared=0.283
+2026-08-01 22:15:50 | INFO | ML |   gradient_boosting  MAE=0.711  RMSE=0.889  R-squared=0.368
+2026-08-01 22:15:50 | INFO | ML | Best model (by R-squared): single_tree
+2026-08-01 22:15:51 | INFO | ML | Chart feature importances.
+2026-08-01 22:15:51 | INFO | ML | Creating chart: random forest feature importances
+2026-08-01 22:15:51 | INFO | ML | Random forest feature importances (high to low):
+2026-08-01 22:15:51 | INFO | ML |   total_bill           0.773
+2026-08-01 22:15:51 | INFO | ML |   smoker_Yes           0.066
+2026-08-01 22:15:51 | INFO | ML |   size                 0.060
+2026-08-01 22:15:51 | INFO | ML |   day_Sat              0.029
+2026-08-01 22:15:51 | INFO | ML |   day_Sun              0.024
+2026-08-01 22:15:51 | INFO | ML |   sex_Male             0.024
+2026-08-01 22:15:51 | INFO | ML |   day_Thur             0.012
+2026-08-01 22:15:51 | INFO | ML |   time_Lunch           0.012
+2026-08-01 22:15:51 | INFO | ML | Tune n_estimators.........
+2026-08-01 22:15:51 | INFO | ML | Tuning random forest n_estimators
+2026-08-01 22:15:51 | INFO | ML |   n_estimators=  10  test R-squared=0.213
+2026-08-01 22:15:52 | INFO | ML |   n_estimators= 500  test R-squared=0.295
+2026-08-01 22:15:52 | INFO | ML | Predict one case..........
+2026-08-01 22:15:52 | INFO | ML | Predicting one new case
+2026-08-01 22:15:52 | INFO | ML | New case:
+   total_bill  size  sex_Male  smoker_Yes  day_Sat  day_Sun  day_Thur  time_Lunch
+0        35.0     4         1           0        1        0         0           0
+2026-08-01 22:15:52 | INFO | ML | Predicted tip: $5.25
+2026-08-01 22:15:52 | INFO | ML | Summarize workflow........
+2026-08-01 22:15:52 | INFO | ML | ========================
+2026-08-01 22:15:52 | INFO | ML | SUMMARY
+2026-08-01 22:15:52 | INFO | ML | ========================
+2026-08-01 22:15:52 | INFO | ML | Dataset: tips_teja   Target: tip (regression)
+2026-08-01 22:15:52 | INFO | ML | Original rows: 244
+2026-08-01 22:15:52 | INFO | ML | Model rows: 244
+2026-08-01 22:15:52 | INFO | ML | Compared: single tree vs. random forest vs. gradient boosting
+2026-08-01 22:15:52 | INFO | ML |   single_tree        R-squared=0.376
+2026-08-01 22:15:52 | INFO | ML |   random_forest      R-squared=0.283
+2026-08-01 22:15:52 | INFO | ML |   gradient_boosting  R-squared=0.368
+2026-08-01 22:15:52 | INFO | ML | ----- in a script, call plt.show() once at the end to display all charts -----
+2026-08-01 22:15:52 | INFO | ML | ----- in a script, CLOSE the chart windows with the close button to CONTINUE -----
+2026-08-01 22:15:52 | INFO | ML | Workflow complete
+2026-08-01 22:15:52 | INFO | ML | IMPORTANT: This script creates chart windows.
+2026-08-01 22:15:52 | INFO | ML | Close chart windows and terminate this process with CTRL+c as needed.
+2026-08-01 22:15:52 | INFO | ML | ========================
+2026-08-01 22:15:52 | INFO | ML | Executed successfully!
+2026-08-01 22:15:52 | INFO | ML | ========================
+2026-08-01 22:16:04 | INFO | ML | === RUN START ===
+2026-08-01 22:16:04 | INFO | ML | project=ML
+2026-08-01 22:16:04 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:16:04 | INFO | ML | python=3.14.0
+2026-08-01 22:16:04 | INFO | ML | os=Windows 11
+2026-08-01 22:16:04 | INFO | ML | shell=powershell
+2026-08-01 22:16:04 | INFO | ML | cwd=.
+2026-08-01 22:16:04 | INFO | ML | github_actions=False
+2026-08-01 22:16:04 | INFO | ML | === RUN START ===
+2026-08-01 22:16:04 | INFO | ML | project=ML
+2026-08-01 22:16:04 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:16:04 | INFO | ML | python=3.14.0
+2026-08-01 22:16:04 | INFO | ML | os=Windows 11
+2026-08-01 22:16:04 | INFO | ML | shell=powershell
+2026-08-01 22:16:04 | INFO | ML | cwd=.
+2026-08-01 22:16:04 | INFO | ML | github_actions=False
+2026-08-01 22:16:04 | INFO | ML | === RUN START ===
+2026-08-01 22:16:04 | INFO | ML | project=ML
+2026-08-01 22:16:04 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:16:04 | INFO | ML | python=3.14.0
+2026-08-01 22:16:04 | INFO | ML | os=Windows 11
+2026-08-01 22:16:04 | INFO | ML | shell=powershell
+2026-08-01 22:16:04 | INFO | ML | cwd=.
+2026-08-01 22:16:04 | INFO | ML | github_actions=False
+2026-08-01 22:17:14 | INFO | ML | === RUN START ===
+2026-08-01 22:17:14 | INFO | ML | project=ML
+2026-08-01 22:17:14 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:17:14 | INFO | ML | python=3.14.0
+2026-08-01 22:17:14 | INFO | ML | os=Windows 11
+2026-08-01 22:17:14 | INFO | ML | shell=powershell
+2026-08-01 22:17:14 | INFO | ML | cwd=.
+2026-08-01 22:17:14 | INFO | ML | github_actions=False
+2026-08-01 22:17:14 | INFO | ML | === RUN START ===
+2026-08-01 22:17:14 | INFO | ML | project=ML
+2026-08-01 22:17:14 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:17:14 | INFO | ML | python=3.14.0
+2026-08-01 22:17:14 | INFO | ML | os=Windows 11
+2026-08-01 22:17:14 | INFO | ML | shell=powershell
+2026-08-01 22:17:14 | INFO | ML | cwd=.
+2026-08-01 22:17:14 | INFO | ML | github_actions=False
+2026-08-01 22:17:14 | INFO | ML | === RUN START ===
+2026-08-01 22:17:14 | INFO | ML | project=ML
+2026-08-01 22:17:14 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:17:14 | INFO | ML | python=3.14.0
+2026-08-01 22:17:14 | INFO | ML | os=Windows 11
+2026-08-01 22:17:14 | INFO | ML | shell=powershell
+2026-08-01 22:17:14 | INFO | ML | cwd=.
+2026-08-01 22:17:14 | INFO | ML | github_actions=False
+2026-08-01 22:17:33 | INFO | ML | === RUN START ===
+2026-08-01 22:17:33 | INFO | ML | project=ML
+2026-08-01 22:17:33 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:17:33 | INFO | ML | python=3.14.0
+2026-08-01 22:17:33 | INFO | ML | os=Windows 11
+2026-08-01 22:17:33 | INFO | ML | shell=powershell
+2026-08-01 22:17:33 | INFO | ML | cwd=.
+2026-08-01 22:17:33 | INFO | ML | github_actions=False
+2026-08-01 22:17:33 | INFO | ML | Loading dataset: tips_teja
+2026-08-01 22:17:33 | INFO | ML | Loaded: 244 rows, 7 columns
+2026-08-01 22:17:33 | DEBUG | ML | 
+   total_bill   tip     sex smoker  day    time  size
+0       16.99  1.01  Female     No  Sun  Dinner     2
+1       10.34  1.66    Male     No  Sun  Dinner     3
+2       21.01  3.50    Male     No  Sun  Dinner     3
+3       23.68  3.31    Male     No  Sun  Dinner     2
+4       24.59  3.61  Female     No  Sun  Dinner     4
+2026-08-01 22:17:33 | INFO | ML | Encoding categorical features
+2026-08-01 22:17:33 | INFO | ML | Model rows: 244
+2026-08-01 22:17:33 | INFO | ML | Encoded feature columns: ['total_bill', 'size', 'sex_Male', 'smoker_Yes', 'day_Sat', 'day_Sun', 'day_Thur', 'time_Lunch']
+2026-08-01 22:17:33 | INFO | ML | Splitting into train and test
+2026-08-01 22:17:33 | INFO | ML | Train rows: 195
+2026-08-01 22:17:33 | INFO | ML | Test rows: 49
+2026-08-01 22:17:33 | INFO | ML | Fitting single tree + two ensembles
+2026-08-01 22:17:33 | DEBUG | ML |   fitted: single_tree
+2026-08-01 22:17:33 | DEBUG | ML |   fitted: random_forest
+2026-08-01 22:17:33 | DEBUG | ML |   fitted: gradient_boosting
+2026-08-01 22:17:33 | INFO | ML | Comparing single tree vs. random forest vs. gradient boosting
+2026-08-01 22:17:33 | INFO | ML |   single_tree        MAE=0.697  RMSE=0.883  R-squared=0.376
+2026-08-01 22:17:33 | INFO | ML |   random_forest      MAE=0.750  RMSE=0.947  R-squared=0.283
+2026-08-01 22:17:33 | INFO | ML |   gradient_boosting  MAE=0.711  RMSE=0.889  R-squared=0.368
+2026-08-01 22:17:33 | INFO | ML | Best model (by R-squared): single_tree
+2026-08-01 22:17:33 | INFO | ML | Creating chart: random forest feature importances
+2026-08-01 22:17:34 | INFO | ML | Random forest feature importances (high to low):
+2026-08-01 22:17:34 | INFO | ML |   total_bill           0.773
+2026-08-01 22:17:34 | INFO | ML |   smoker_Yes           0.066
+2026-08-01 22:17:34 | INFO | ML |   size                 0.060
+2026-08-01 22:17:34 | INFO | ML |   day_Sat              0.029
+2026-08-01 22:17:34 | INFO | ML |   day_Sun              0.024
+2026-08-01 22:17:34 | INFO | ML |   sex_Male             0.024
+2026-08-01 22:17:34 | INFO | ML |   day_Thur             0.012
+2026-08-01 22:17:34 | INFO | ML |   time_Lunch           0.012
+2026-08-01 22:18:42 | INFO | ML | === RUN START ===
+2026-08-01 22:18:42 | INFO | ML | project=ML
+2026-08-01 22:18:42 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:18:42 | INFO | ML | python=3.14.0
+2026-08-01 22:18:42 | INFO | ML | os=Windows 11
+2026-08-01 22:18:42 | INFO | ML | shell=powershell
+2026-08-01 22:18:42 | INFO | ML | cwd=.
+2026-08-01 22:18:42 | INFO | ML | github_actions=False
+2026-08-01 22:18:42 | INFO | ML | === RUN START ===
+2026-08-01 22:18:42 | INFO | ML | project=ML
+2026-08-01 22:18:42 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:18:42 | INFO | ML | python=3.14.0
+2026-08-01 22:18:42 | INFO | ML | os=Windows 11
+2026-08-01 22:18:42 | INFO | ML | shell=powershell
+2026-08-01 22:18:42 | INFO | ML | cwd=.
+2026-08-01 22:18:42 | INFO | ML | github_actions=False
+2026-08-01 22:18:42 | INFO | ML | === RUN START ===
+2026-08-01 22:18:42 | INFO | ML | project=ML
+2026-08-01 22:18:42 | INFO | ML | repo_dir=ml-05-ensembles
+2026-08-01 22:18:42 | INFO | ML | python=3.14.0
+2026-08-01 22:18:42 | INFO | ML | os=Windows 11
+2026-08-01 22:18:42 | INFO | ML | shell=powershell
+2026-08-01 22:18:42 | INFO | ML | cwd=.
+2026-08-01 22:18:42 | INFO | ML | github_actions=False

@@ -51,69 +51,109 @@ are the same rows the reported MAE/R-squared were computed from.
 
 ## Phase 5. Custom Project
 
-Describe your custom project and how you made your modeling decisions.
-
-Be specific about what changed from the example project.
+I built `notebooks/src/mlstudio/app_tips_teja.py` (with
+`tests/test_app_tips_teja.py`), a script that fits the same single-model
+vs. two-ensembles comparison the example notebook teaches, applied to a new
+dataset and a new, continuous target instead of the example's categorical one.
 
 ### Basis and Data
 
-Describe the dataset, input, or example you started with.
+The example notebook (`ml_05_ensembles.ipynb`) uses Seaborn's built-in
+`penguins` dataset to classify penguin `species` from bill and body
+measurements - 4 numeric features, 3 balanced classes, 333 clean rows.
 
-Include:
-
-- The original example dataset or input
-- The data source
-- Why you chose it, kept it, or changed it
-- Any important limitations or assumptions
+For my custom project I chose Seaborn's built-in `tips` dataset instead:
+244 restaurant bills with `total_bill`, `tip`, `sex`, `smoker`, `day`, `time`,
+and `size`. I saved it locally to `data/raw/tips_teja.csv` via
+`seaborn.load_dataset("tips")` so the project runs without a network call.
+I chose it because it keeps the "compare an ensemble against a baseline"
+structure from the example but swaps a clean, balanced classification problem
+for a smaller, noisier regression problem - a meaningfully different case to
+apply the same technique to. The main limitation is size: 244 rows (195
+train / 49 test) is small for tree ensembles, which matters directly to the
+result below.
 
 ### Modeling Approach
 
-Describe the problem type and modeling approach for this project.
-
-Include:
-
-- Is this supervised or unsupervised and how do you know
-- Is this classification, regression, clustering, recommendation, forecasting, or another type of ML task
-- What kind of target works well for this approach
-- Why your selected model or method is appropriate
+This is a **supervised regression** problem: `tip` is a continuous dollar
+amount, not a category, so accuracy/precision don't apply - I evaluate with
+MAE, RMSE, and R-squared instead. Like the example notebook, I compare a
+single baseline model against two ensembles on the same held-out test split:
+`DecisionTreeRegressor` (baseline, `max_depth=3`) vs `RandomForestRegressor`
+(`n_estimators=200`) vs `GradientBoostingRegressor` (defaults). Regressor
+versions of the exact same three model families the example uses for
+classification, so the comparison method carries over directly.
 
 ### Target
 
-Describe the example target variable.
-
-Then describe your chosen target variable.
-
-Explain how your target choice changes the modeling approach, interpretation, or evaluation.
+The example's target is `species` - a 3-class categorical label. My target is
+`tip` - a continuous dollar amount. Switching from a categorical to a
+continuous target changes both the models (`*Regressor` instead of
+`*Classifier`) and the evaluation metrics (MAE/RMSE/R-squared instead of
+accuracy), but the overall workflow - split, fit baseline + ensembles,
+compare on held-out data, chart feature importances - stays the same.
 
 ### Features
 
-Describe the example features.
+The example predicts `species` from 4 numeric measurements
+(`bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, `body_mass_g`), all
+already numeric and ready to feed to a model.
 
-Then describe the features you used to predict your target.
-
-Explain what you changed, added, removed, or kept and why.
+My features are `total_bill` and `size` (already numeric), plus `sex`,
+`smoker`, `day`, and `time`, which are categorical strings. Tree models need
+numbers, so I one-hot encoded the categorical columns with
+`pd.get_dummies(..., drop_first=True)`, which is new work compared to the
+example - the penguins data never needed encoding.
 
 ### Evaluation and Results
 
-Describe how you evaluated your model.
+I evaluated all three models on the same 49-row held-out test set using MAE,
+RMSE, and R-squared.
 
-Include:
+| Model                   | MAE       | RMSE      | R-squared |
+| ------------------------ | --------- | --------- | --------- |
+| **Single Decision Tree** | **0.697** | **0.883** | **0.376** |
+| Random Forest             | 0.750     | 0.947     | 0.283     |
+| Gradient Boosting          | 0.711     | 0.889     | 0.368     |
 
-- The metric or evidence you used
-- The main result
-- Whether the result was useful, interesting, surprising, or disappointing
-- Any weakness, limitation, or next improvement
+![Single model vs ensembles, single tree wins on test R-squared](./images/tips_model_comparison_teja.png)
+
+This was genuinely surprising: **neither ensemble beat the single 3-rule
+decision tree.** The example notebook itself calls out that the analyst has
+to judge whether an ensemble's extra complexity is earned - here it isn't. My
+best guess is that with only 195 training rows and a naturally noisy target
+(individual tipping behavior varies a lot even for the same bill size), the
+ensembles have too little data to average their extra flexibility into a real
+gain, and end up fitting noise the shallow tree just ignores.
+
+I also tuned the random forest's `n_estimators` (10 vs. 500 trees): test
+R-squared moved from 0.213 to 0.295, so more trees did help the forest reduce
+variance - but even the well-tuned 500-tree forest (R-squared 0.295) still
+fell short of the untouched 3-rule decision tree (R-squared 0.376). The
+weakness this points to: on a small, noisy dataset, tuning an ensemble harder
+is not guaranteed to close the gap with a simpler model.
+
+The random forest's feature importances still tell a clear, sensible story
+even though the forest lost on accuracy - `total_bill` dominates at 0.773,
+far ahead of every other feature:
+
+![Random forest feature importances, total_bill dominates](./images/tips_importance_teja.png)
 
 ### Summary
 
-Summarize your custom project.
+I implemented the comparison in `app_tips_teja.py`: load the saved `tips`
+CSV, one-hot encode the categorical columns, split into train/test, fit a
+baseline decision tree and two ensembles on the same split, score all three
+with MAE/RMSE/R-squared, chart the comparison and the random forest's feature
+importances, and try two `n_estimators` settings to check for diminishing
+returns.
 
-Include:
-
-- How you implemented your custom model
-- What results you got
-- What you learned
-- How well you exercised the skills covered in this project
-- What kinds of real problems you could apply these skills to in the future
-
-Display at least one image or screenshot showing your work.
+The headline result - a single decision tree beating both ensembles - is the
+most useful lesson from this project: ensembles reduce variance by averaging
+many models, but that only pays off when there's enough data for the average
+to be meaningful. On a small, noisy 244-row dataset, a shallow, interpretable
+tree was both simpler and better. That's a real, common situation in practice
+(small business datasets, early-stage experiments, per-customer data) where
+reaching for the most complex model is not automatically the right call - the
+skill worth carrying forward is running the honest baseline-vs-ensemble
+comparison every time, rather than assuming more complexity wins.
