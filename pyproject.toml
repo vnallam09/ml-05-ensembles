@@ -56,11 +56,11 @@ docs = [
 typeCheckingMode = "basic"
 
 # WHY: Check package source and tests, nothing else.
-include = ["src", "tests"]
+include = ["notebooks/src", "tests"]
 
 # WHY: Resolve import package from src/ even before an editable install,
 # so a src layout doesn't produce a false "import could not be resolved".
-extraPaths = ["src"]
+extraPaths = ["notebooks/src"]
 
 # WHY: Keep known folders that are generated, cached, virtualenv,
 # build, and documentation site output out of type-check scope.
@@ -85,7 +85,7 @@ pythonVersion = "3.14"
 # WHY: Ensure tests are discoverable and coverage is visible.
 minversion = "9.0"
 testpaths = ["tests"]
-addopts = " --cov=src --cov-report=term-missing"
+addopts = " --cov=notebooks/src --cov-report=term-missing"
 
 # === RUFF (PYTHON FORMATTING AND LINTING) ===
 
@@ -135,7 +135,7 @@ force-sort-within-sections = true
 # WHY: Some files MUST NOT undergo linting or automated fixes.
 "**/__init__.py" = ["D104", "F401"]
 "tests/**/*.py" = ["D", "B018", "B011","S101"]
-"src/**/py.typed" = ["ALL"]
+"notebooks/src/**/py.typed" = ["ALL"]
 "**/*.log" = ["ALL"]
 
 # === CHOOSE PROJECT DOC STYLE ===
@@ -159,4 +159,4 @@ requires = ["hatchling"]
 
 [tool.hatch.build.targets.wheel]
 # CUSTOM: Must match src/ folders.
-packages = ["src/mlstudio"]  # REQ.PACKAGES: Discovery rooted at src/.
+packages = ["notebooks/src/mlstudio"]  # REQ.PACKAGES: Discovery rooted at notebooks/src/.

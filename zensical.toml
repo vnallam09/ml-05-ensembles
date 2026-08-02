@@ -30,7 +30,7 @@ social = [
 lang = "en" # WHY: Search plugin provides instant search functionality for documentation.
 
 [project.plugins.mkdocstrings.handlers.python]
-paths = ["src"] # WHY: MkDocstrings auto-generates documentation from code; this points it to the source code directory.
+paths = ["notebooks/src"] # WHY: MkDocstrings auto-generates documentation from code; this points it to the source code directory.
 
 [project.plugins.mkdocstrings.handlers.python.options]
 docstring_style = "google" # WHY: Google style docstrings are widely used and supported by many tools.

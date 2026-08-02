@@ -21,19 +21,33 @@ to get the example projects running on your machine.
 
 ## Phase 4. Technical Modification
 
-Describe your small technical modification to the example project.
+I copied `notebooks/src/mlstudio/app_case.py` to
+`notebooks/src/mlstudio/app_teja.py` (with a matching `tests/test_app_teja.py`)
+and left the original example untouched.
 
-Include:
+- **What I changed:** the example's `make_plots()` only charts the raw data
+  and the model coefficients. I added a third chart: predicted score vs
+  actual score for the held-out test rows, with a diagonal reference line
+  marking where a perfect prediction would land.
+- **Why I chose that change:** the example already logs MAE and R-squared,
+  but a single number doesn't show *where* a model over- or under-predicts.
+  Plotting predicted vs actual makes that visible immediately.
+- **How I verified it worked:** ran `uv run python -m pytest`
+  (both `test_app_case.py` and `test_app_teja.py` pass) and
+  `uv run python -m mlstudio.app_teja`, confirming the script still logs
+  `Executed successfully!` and produces three chart windows instead of two.
+- **What result confirmed the change:** on the 3 held-out test rows the model
+  reports `MAE 0.48` and `R-squared 1.00`; the new chart shows all 3 points
+  sitting almost exactly on the diagonal line, which visually matches that
+  near-perfect R-squared.
 
-- What you changed
-- Why you chose that change
-- How you verified that it worked
-- What result, output, chart, metric, or behavior confirmed the change
-
-Compared with the example project,
-explain what is different and why the change matters.
-
-Was it easy, or surprisingly challenging and why do you think so?
+Compared with the example project, the workflow and every existing chart are
+identical - the only difference is the added predicted-vs-actual chart in my
+copy. The change itself was easy (it reuses the same `TEST_SIZE` and
+`RANDOM_STATE` constants to reproduce the exact test split from
+`train_model()`); the main thing to get right was making sure the split used
+for the plot matched the split used for training, so the points on the chart
+are the same rows the reported MAE/R-squared were computed from.
 
 ## Phase 5. Custom Project
 
