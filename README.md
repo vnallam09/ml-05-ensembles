@@ -25,7 +25,7 @@ See [docs/your-files.md] for more.
 
 Links:
 
-- [ml_05_case.ipynb](notebooks/ml_05_case.ipynb)
+- [ml_05_ensembles.ipynb](notebooks/ml_05_ensembles.ipynb)
 
 ## Working Files
 
@@ -33,7 +33,7 @@ You'll work with these areas:
 
 - **data/raw** - raw data for exploration (only if you add a dataset)
 - **docs/** - project narrative and documentation
-- **src/mlstudio/** - the app is an example; run only (no need to modify)
+- **notebooks/src/mlstudio/** - the app is an example; run only (no need to modify)
 - **notebooks/** - interactive analysis
 - **pyproject.toml** - update authorship & links
 - **zensical.toml** - update authorship & links
